@@ -1,0 +1,12 @@
+{
+  "name": "StadiumAI 26",
+  "short_name": "StadiumAI",
+  "description": "GenAI-powered smart stadium companion for FIFA World Cup 2026 scenarios.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1224",
+  "theme_color": "#0b1224",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "any", "type": "image/x-icon" }
+  ]
+}

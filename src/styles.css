@@ -1,0 +1,192 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * StadiumAI 26 — futuristic sports-tech design system.
+ * Dark navy base, electric blue / cyan / violet accents, glassmorphism.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-violet: var(--neon-violet);
+  --color-neon-blue: var(--neon-blue);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Dark navy base */
+  --background: oklch(0.16 0.03 265);
+  --foreground: oklch(0.97 0.01 250);
+
+  --card: oklch(0.21 0.035 265);
+  --card-foreground: oklch(0.97 0.01 250);
+  --popover: oklch(0.19 0.035 265);
+  --popover-foreground: oklch(0.97 0.01 250);
+
+  --primary: oklch(0.72 0.18 230); /* electric blue */
+  --primary-foreground: oklch(0.12 0.03 260);
+  --secondary: oklch(0.28 0.04 260);
+  --secondary-foreground: oklch(0.97 0.01 250);
+
+  --muted: oklch(0.24 0.03 260);
+  --muted-foreground: oklch(0.72 0.02 250);
+  --accent: oklch(0.62 0.19 300); /* violet */
+  --accent-foreground: oklch(0.97 0.01 250);
+
+  --destructive: oklch(0.65 0.24 25);
+  --destructive-foreground: oklch(0.98 0.01 250);
+
+  --border: oklch(0.32 0.03 260 / 60%);
+  --input: oklch(0.28 0.03 260 / 70%);
+  --ring: oklch(0.72 0.18 230);
+
+  --chart-1: oklch(0.72 0.18 230);
+  --chart-2: oklch(0.78 0.17 190); /* cyan */
+  --chart-3: oklch(0.62 0.19 300); /* violet */
+  --chart-4: oklch(0.82 0.18 90);
+  --chart-5: oklch(0.7 0.2 20);
+
+  --neon-cyan: oklch(0.82 0.17 195);
+  --neon-violet: oklch(0.65 0.22 305);
+  --neon-blue: oklch(0.7 0.22 240);
+
+  --gradient-hero: radial-gradient(
+      ellipse at top,
+      color-mix(in oklab, var(--neon-violet) 25%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at bottom right,
+      color-mix(in oklab, var(--neon-cyan) 22%, transparent) 0%,
+      transparent 60%
+    ),
+    linear-gradient(180deg, oklch(0.13 0.03 265), oklch(0.18 0.04 265));
+  --gradient-primary: linear-gradient(135deg, var(--neon-blue), var(--neon-violet));
+  --shadow-glow: 0 10px 40px -12px color-mix(in oklab, var(--neon-blue) 55%, transparent);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+/* Accessibility modes */
+.hc {
+  --background: oklch(0.08 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.12 0 0);
+  --border: oklch(0.9 0 0 / 60%);
+  --primary: oklch(0.85 0.2 230);
+}
+.lg-text {
+  font-size: 112.5%;
+}
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    background-image: var(--gradient-hero);
+    background-attachment: fixed;
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility glass {
+  background-color: color-mix(in oklab, var(--card) 65%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in oklab, white 8%, transparent);
+  box-shadow: 0 1px 0 color-mix(in oklab, white 6%, transparent) inset;
+}
+
+@utility text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility neon-ring {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--neon-blue) 60%, transparent),
+    var(--shadow-glow);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 8px 12px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 6px;
+}
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
